@@ -2,10 +2,10 @@ Placeholder for various detailed information.
 
 ### Which framebuffer does X windows use?
 Order of precedence:
-* [XF86Config](http://en.wikipedia.org/wiki/XF86Config) 'fbdev' option  
+* [XF86Config](http://en.wikipedia.org/wiki/XF86Config) 'fbdev' option (set in */usr/share/X11/xorg.conf.d/99-fbturbo.conf*)  
   /etc/X11/xorg.conf.d/  
   /usr/share/X11/xorg.conf.d/
-* FRAMEBUFFER environment variable
+* FRAMEBUFFER environment variable (set in */etc/profile.d/framebuffer.sh*)
 * /dev/fb0
 
 Source code grep for */dev/fb0*:
