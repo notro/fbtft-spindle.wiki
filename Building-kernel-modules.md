@@ -1,4 +1,4 @@
-This page details how to build kernel loadable modules.  
+This page details how to build kernel modules.  
 
 #### Install gcc version 4.7
 Use the same version of gcc that was used to build the kernel.
