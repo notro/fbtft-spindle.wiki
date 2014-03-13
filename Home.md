@@ -1,5 +1,4 @@
-The [FBTFT](https://github.com/notro/fbtft/wiki) images are built starting from a Raspian release using [fbtft-spindle](https://github.com/notro/fbtft-spindle).  
-Raspian itself is built using [spindle](https://github.com/asb/spindle) which fbtft-spindle makes use of.  
+The [FBTFT](https://github.com/notro/fbtft/wiki) images are built starting from a Raspian release using [fbtft-spindle](https://github.com/notro/fbtft-spindle). Raspian itself is built using [spindle](https://github.com/asb/spindle).  
 The reason a Raspian image is used as a base, instead of building everything from scratch, is because packages gets updated all the time, and I want to be as close as possible to Raspian.
 
 The images are built on Ubuntu 12.04
