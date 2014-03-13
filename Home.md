@@ -73,3 +73,5 @@ fbtft-spindle
 ls -l zip
 
 ```
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=fbtft-spindle-Home)
