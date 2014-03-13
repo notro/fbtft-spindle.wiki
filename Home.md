@@ -1,1 +1,75 @@
-Welcome to the fbtft-spindle wiki!
+The [FBTFT](https://github.com/notro/fbtft/wiki) images are built starting from a Raspian release using [fbtft-spindle](https://github.com/notro/fbtft-spindle).  
+Raspian itself is built using [spindle](https://github.com/asb/spindle) which fbtft-spindle makes use of.  
+The reason a Raspian image is used as a base, instead of building everything from scratch, is because packages gets updated all the time, and I want to be as close as possible to Raspian.
+
+The images are built on Ubuntu 12.04
+
+## Install
+
+```text
+git clone https://github.com/notro/fbtft-spindle
+cd fbtft-spindle
+./setup
+
+```
+
+Enter schroot
+```text
+cd spindle
+schroot -c spindle
+
+```
+
+Extend sudo timeout (for the cmptree stage)
+```text
+sudo visudo
+-Defaults        env_reset
++Defaults        env_reset, timestamp_timeout=60
+```
+
+Downgrade qemu to 1.0.1, install some packages and setup build machine
+```text
+sudo ./downgrade_qemu
+sudo apt-get install zip unzip
+./wheezy-stage0
+./wheezy-stage1
+
+```
+
+
+## Build FBTFT images
+Run from schroot inside spindle directory.
+```text
+# unzip image and convert to qed
+# 1st argument: Official Raspian image as zipfile
+# optional 2nd argument: date: yyyy-mm-dd
+../fbtft-stage0 img.zip [date]
+
+# Install packages
+../fbtft-stage1
+
+# Configuration changes
+../fbtft-stage2
+
+# compare new base image with Raspian image and record changed/added files (~40min)
+# result in: spindle/work/cmp_{boot,rootfs}.txt
+../fbtft-stage4
+
+# Install FBTFT kernels and make images (~25min)
+../fbtft-stage5
+
+# leave schroot
+exit
+```
+
+Zip up images and move them
+```text
+pwd
+fbtft-spindle
+
+# ~30min
+./zip-images
+
+ls -l zip
+
+```
