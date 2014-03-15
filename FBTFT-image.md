@@ -223,7 +223,8 @@ Install
 sudo apt-get install plymouth-drm
 
 echo "export FRAMEBUFFER=/dev/fb1" | sudo tee /etc/initramfs-tools/conf.d/fb1
-sudo plymouth-set-default-theme fade-in
+# Some themes to try: adapiluv, joy, fade-in
+sudo plymouth-set-default-theme adapiluv
 
 sudo update-initramfs -c -k $(uname -r)
 ```
