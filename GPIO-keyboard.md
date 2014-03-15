@@ -73,7 +73,7 @@ sudo modprobe gpio_keys_device pulldown keys=27:103,22:108,27:105,23:106,4:28
 ```
 
 ### triggerhappy (thd)
-The triggerhappy daemon listens for input events, and executes actions based on it's configuration files.
+The [triggerhappy](http://manpages.debian.net/cgi-bin/man.cgi?query=thd&apropos=0&sektion=0&manpath=Debian+7.0+wheezy&format=html&locale=en) daemon listens for input events, and executes actions based on it's configuration files.
 In it's default setup, the daemon is run as user *[nobody](http://en.wikipedia.org/wiki/Nobody_(username))*. This makes it *difficult* to execute priviliged commands.
 By changing the user to *pi*, we can use sudo for the priviliged commands.
 
