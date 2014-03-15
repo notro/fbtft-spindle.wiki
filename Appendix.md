@@ -55,4 +55,18 @@ sudo env
 ```
 
 
+### spidev
+Enable spidev for userspace SPI access. This can only be done on shields without a touch controller, as the Pi only has 2 available chip selects. Or disable touch by removing it from /etc/modules.
+```text
+sudo modprobe spi-config devices=bus=0:cs=1:modalias=spidev:speed=500000
+
+dmesg | tail
+[ 7721.899378] spi_config_register: device description: bus=0:cs=1:modalias=spidev:speed=500000
+[ 7721.899471]  spi_config_match_cs: SPI0: check CS=0 to be 1
+[ 7721.903949] spi_config_register:spi0.1: registering modalias=spidev with max_speed_hz=500000 mode=0 and no interrupt
+
+ls -l /dev/spi*
+crw-rw---T 1 root spi 153, 0 Jan 27 20:43 /dev/spidev0.1
+```
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Appendix)
