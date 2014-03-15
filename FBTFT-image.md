@@ -66,10 +66,6 @@ sudo ts_test
   ```con2fbmap 1 0``` ([more](https://github.com/notro/fbtft/wiki/Framebuffer-use#console))  
   Do it permanently: remove *fbcon=map* from */boot/cmdline.txt*
 
-* **How do I start X windows on the HDMI output?**  
-  ```FRAMEBUFFER=/dev/fb0 startx```  
-  Do it permanently: Delete */etc/profile.d/startx_fb1.sh*
-
 * **How do I enable FBTFT driver debug output?**  
   In /boot/cmdline.txt change *fbtft.debug* ([more](https://github.com/notro/fbtft/wiki/Debug))  
   Example: Want to see fps numbers which is bit 5, running ```echo $((1<<5))``` gives *fbtft.debug=32*
