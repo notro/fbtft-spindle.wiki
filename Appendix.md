@@ -69,4 +69,9 @@ ls -l /dev/spi*
 crw-rw---T 1 root spi 153, 0 Jan 27 20:43 /dev/spidev0.1
 ```
 
+
+### firstboot.sh
+/boot/firstboot.sh is executed on the first boot if it exists. It is run from /etc/rc.local
+
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Appendix)
