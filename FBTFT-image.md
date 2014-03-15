@@ -103,7 +103,7 @@ This is set in _/etc/kbd/config_:
 BLANK_TIME=30
 ```
 Setting it to zero disables blanking.  
-Note: When using Plymouth this doesn't work. Use the kernel command line parameter *consoleblank=* (Plymouth switches the boot console to a virtual console, and the *setterm -blank* command from /etc/init.d/kbd is applied on that console)
+Note: When using Plymouth this doesn't work. Use the kernel command line parameter *consoleblank=* (Plymouth switches the boot console to a virtual console, and the *setterm -blank* command from /etc/init.d/kbd is applied to that console)
 
 Change temporarily:
  * From console: ```setterm -blank 1```
