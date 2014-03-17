@@ -464,10 +464,11 @@ http://blog.sheasilverman.com/2013/09/adding-a-startup-movie-to-your-raspberry-p
 
 ### Changes
 Changes from the previous image: 2014-01-07-wheezy-raspbian-2014-02-03-fbtft-
-* Touchpanel axis swapping is moved to */etc/X11/xorg.conf.d/99-calibration.conf*
+* Touchpanel xy axes swapping is moved to */etc/X11/xorg.conf.d/99-calibration.conf*
 * X windows relies on the [fbdev](Appendix#which-framebuffer-does-x-windows-use) value to know which framebuffer to use, and not the FRAMEBUFFER environment variable.
 * Firstboot filesystem expansion code is moved to /boot/firstboot.sh
 * The latest kernel has a helper script for installing the kernel source
-
+* ts_test is updated and includes a Quit button.  
+  Previously ts_test could not be stopped when started from the console (Ctrl-C doesn't work).
 
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=FBTFT-image)
