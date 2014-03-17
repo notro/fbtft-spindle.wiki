@@ -74,4 +74,9 @@ crw-rw---T 1 root spi 153, 0 Jan 27 20:43 /dev/spidev0.1
 /boot/firstboot.sh is executed on the first boot if it exists. It is run from /etc/rc.local
 
 
+### xinput_calibrator and SwapAxes
+xinput_calibrator seem to have problems when the touchpanel is rotated 90 degrees left or right.  
+That's why a workaround is used to swap axes before running the program. This is done in /etc/X11/xorg.conf.d/99-calibration.conf
+
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Appendix)
