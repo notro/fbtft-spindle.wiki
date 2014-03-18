@@ -165,7 +165,7 @@ echo 0 | sudo tee /sys/class/backlight/*/bl_power
 ```
 
 Since there is no PWM kernel driver for the Raspberry Pi, brightness can't be controlled the usual way.  
-For displays that control backligh with GPIO18, a work around is to use the *gpio* utility to set this pin in PWM mode.  
+For displays that control backlight with GPIO18, a work around is to use the *gpio* utility to set this pin in PWM mode.  
 Note: This will mess up audio in one of the channels.
 
 ```text
