@@ -128,15 +128,15 @@ Start
 con2fbmap 1 0
 sudo service fbcp start
 ```
-Stop
-```text
-sudo service fbcp stop
-```
 Play video on /dev/fb0, which will also show up on /dev/fb1
 ```text
 # Big Buck Bunny
 wget http://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_surround-fix.avi
 omxplayer big_buck_bunny_480p_surround-fix.avi
+```
+Stop
+```text
+sudo service fbcp stop
 ```
 Enable automatic startup
 ```text
