@@ -35,7 +35,7 @@ raspberrypi login:
 
 ### Touchpanel calibration
 The touchpanel needs calibration to be precise. On the first start of X-windows, a calibration window will be shown.  
-Use a stylus to to touch the  points shown.
+Use a stylus to touch the  points shown.
 ```text
 # no need to specify FRAMEBUFFER
 startx
