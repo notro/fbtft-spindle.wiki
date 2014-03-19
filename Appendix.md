@@ -37,6 +37,45 @@ fbdev_open(int scrnIndex, char *dev, char** namep)
 	}
 ```
 
+### X windows and backlight
+
+X windows can't turn off the backlight on fbdev displays.
+
+* http://www.shallowsky.com/linux/x-screen-blanking.html
+* https://wiki.archlinux.org/index.php/backlight
+* http://en.wikipedia.org/wiki/VESA_Display_Power_Management_Signaling
+
+xbacklight
+```text
+$ sudo apt-get install xbacklight
+$ DISPLAY=:0 xbacklight -get
+No outputs have backlight property
+```
+[xorg/app/xbacklight/tree/xbacklight.c](http://cgit.freedesktop.org/xorg/app/xbacklight/tree/xbacklight.c)
+```c
+    backlight_cookie[0] = xcb_intern_atom (conn, 1, strlen("Backlight"), "Backlight");
+    backlight_cookie[1] = xcb_intern_atom (conn, 1, strlen("BACKLIGHT"), "BACKLIGHT");
+
+    backlight_reply = xcb_intern_atom_reply (conn, backlight_cookie[0], &error);
+    backlight_new = backlight_reply->atom;
+
+    backlight_reply = xcb_intern_atom_reply (conn, backlight_cookie[1], &error);
+    backlight_legacy = backlight_reply->atom;
+
+    if (backlight_new == XCB_NONE && backlight_legacy == XCB_NONE) {
+	fprintf (stderr, "No outputs have backlight property\n");
+	exit (1);
+    }
+```
+Is this the code that should have implemented the 'Backlight' property in our case?  
+http://cgit.freedesktop.org/xorg/driver/xf86-video-fbdev/tree/src/fbdev.c
+
+
+[PATCH 2/2] radeon: add libbacklight support.
+* http://lists.x.org/archives/xorg-driver-ati/2013-June/024787.html
+* http://cgit.freedesktop.org/libbacklight/tree/libbacklight.c
+
+
 ### Environment variables
 The FBTFT image exports several touch and framebuffer related environment variables.  
 They are set with files in the [/etc/profile.d](http://bash.cyberciti.biz/guide//etc/profile.d) directory.  
