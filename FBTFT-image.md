@@ -90,6 +90,25 @@ None at the moment.
 
 ### Console
 
+#### Applications
+Play movies
+```text
+sudo apt-get install -y mplayer
+wget http://fredrik.hubbe.net/plugger/test.mpg
+
+mplayer -nolirc -vo fbdev2:/dev/fb1 -vf scale=320:-3 test.mpg
+```
+Image viewer
+```text
+sudo apt-get -y install fbi
+wget http://art110.wikispaces.com/file/view/Mystery-100x100.jpg/30649064/Mystery-100x100.jpg
+
+sudo fbi -d /dev/fb1 -T 1 -noverbose -a Mystery-100x100.jpg
+```
+
+```text
+```
+
 #### Font
 The boot console font can be changed in /boot/cmdline.txt
 ```text
