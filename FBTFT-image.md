@@ -3,6 +3,7 @@ This wiki page holds information about the *2014-01-07-wheezy-raspbian-2014-03-1
 * [Touchpanel calibration](FBTFT-image#wiki-touchpanel-calibration)
 * [Q&A](FBTFT-image#wiki-qa)
 * [Console](FBTFT-image#wiki-console)
+* [X windows](FBTFT-image#wiki-x-windows)
 * [Backlight](FBTFT-image#wiki-backlight)
 * [fbcp](FBTFT-image#wiki-fbcp---framebuffer-copy)
 * [Adafruit Camera app](FBTFT-image#wiki-adafruit-camera-app)
@@ -117,6 +118,23 @@ cat /sys/module/kernel/parameters/consoleblank
 Links:
 * http://www.mjmwired.net/kernel/Documentation/fb/fbcon.txt
 * http://superuser.com/questions/152347/change-linux-console-screen-blanking-behavior
+
+
+### X windows
+#### Blanking
+By default X windows blanks the display after 10 minutes.  
+It does not turn of the backlight ([details](https://github.com/notro/fbtft-spindle/wiki/Appendix#x-windows-and-backlight)).
+
+To turn off blanking ([source](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=91&t=57552)):
+```text
+sudo apt-get install x11-xserver-utils
+```
+add to /etc/xdg/lxsession/LXDE/autostart
+```text
+@xset s off
+@xset -dpms
+@xset s noblank
+```
 
 
 ### fbcp - Framebuffer copy
