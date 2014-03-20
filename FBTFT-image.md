@@ -67,6 +67,10 @@ sudo ts_test
   ```con2fbmap 1 0``` ([more](https://github.com/notro/fbtft/wiki/Framebuffer-use#console))  
   Do it permanently: remove *fbcon=map* from */boot/cmdline.txt*
 
+* **How do I increase the framerate?**  
+  Add to /boot/cmdline.txt: ```fbtft_device.speed=48000000 fbtft_device.fps=50``` ([details](https://github.com/notro/fbtft/wiki/Performance))  
+  This is the default on hy28b.
+
 * **How do I enable FBTFT driver debug output?**  
   In /boot/cmdline.txt change *fbtft.debug* ([more](https://github.com/notro/fbtft/wiki/Debug))  
   Example: Want to see fps numbers which is bit 5, running ```echo $((1<<5))``` gives *fbtft.debug=32*
