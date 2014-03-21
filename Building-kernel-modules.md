@@ -62,7 +62,7 @@ $ sudo /root/.rpi-firmware/extra/install_kernel_source
 ```
 
 
-#### Example
+#### Build an out of tree module
 
 This module is already installed. It is used here as an example.
 
@@ -85,6 +85,58 @@ make[1]: Entering directory `/home/pi/linux-439def4b519a036cd5b12f88f7b90a4a833f
   INSTALL /home/pi/fbtft_tools/gpio_keys_device/gpio_keys_device.ko
   DEPMOD  3.10.32
 make[1]: Leaving directory `/home/pi/linux-439def4b519a036cd5b12f88f7b90a4a833ffe9a'
+
+```
+
+#### Build an in-tree module
+Build a missing module from the Linux source tree.  
+The module can't depend upon modules that has to be builtin (bool config).  
+
+As an example we use the ENC28J60 SPI Ethernet driver.  
+Forum post: [ENC28J60 SPI Ethernet](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=44&t=18397)
+
+```text
+# install prerequisites
+$ sudo apt-get install libncurses5-dev
+
+$ cd linux-*
+
+# backup .config
+$ cp .config .config.original
+
+# Enable ENC28J60
+# Device Drivers -> Network device support -> Ethernet driver support -> Microchip devices -> <M> ENC28J60 support
+$ make menuconfig
+
+# show config diff
+$ scripts/diffconfig
+ ENC28J60 n -> m
++ENC28J60_WRITEVERIFY n
+
+# prepare for build (always after config change)
+$ make prepare
+
+# build module
+$ make SUBDIRS=drivers/net/ethernet/microchip modules
+
+# test that the driver loads
+$ sudo insmod drivers/net/ethernet/microchip/enc28j60.ko
+$ lsmod
+Module                  Size  Used by
+enc28j60               17844  0
+
+$ sudo rmmod enc28j60
+
+# install the new driver
+$ sudo install -d -m 755 /lib/modules/$(uname -r)/kernel/drivers/net/ethernet/microchip
+$ sudo install -m 644 drivers/net/ethernet/microchip/enc28j60.ko /lib/modules/$(uname -r)/kernel/drivers/net/ethernet/microchip
+$ sudo depmod
+
+# load
+$ sudo modprobe enc28j60
+$ lsmod
+Module                  Size  Used by
+enc28j60               17844  0
 
 ```
 
