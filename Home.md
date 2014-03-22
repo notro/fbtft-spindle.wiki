@@ -50,6 +50,7 @@ Run from schroot inside spindle directory.
 # Configuration changes
 ../fbtft-stage2
 
+# Optional stage:
 # compare new base image with Raspian image and record changed/added files (~40min)
 # result in: spindle/work/cmp_{boot,rootfs}.txt
 ../fbtft-stage4
