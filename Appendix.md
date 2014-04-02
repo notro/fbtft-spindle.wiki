@@ -118,4 +118,14 @@ xinput_calibrator seem to have problems when the touchpanel is rotated 90 degree
 That's why a workaround is used to swap axes before running the program. This is done in /etc/X11/xorg.conf.d/99-calibration.conf
 
 
+### rpi_power_switch
+This module by Adafruit provides support for a Power on/off button.  
+Add to /etc/modules
+```text
+rpi_power_switch gpio_pin=23 mode=0
+```
+Source code: https://github.com/notro/fbtft_tools/blob/master/rpi_power_switch/rpi_power_switch.c  
+Adafruit tutorial: [Tactile switch as power button](http://learn.adafruit.com/adafruit-pitft-28-inch-resistive-touchscreen-display-raspberry-pi?view=all#tactile-switch-as-power-button)
+
+
 ![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Appendix)
