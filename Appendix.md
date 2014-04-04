@@ -1,5 +1,14 @@
 Placeholder for various detailed information.
 
+* [Which framebuffer does X windows use?](#which-framebuffer-does-x-windows-use)
+* [X windows and backlight](Appendix#x-windows-and-backlight)
+* [Environment variables](Appendix#environment-variables)
+* [sudo and environment variables](Appendix#sudo-and-environment-variables)
+* [spidev](Appendix#spidev)
+* [firstboot.sh](Appendix#firstbootsh)
+* [xinput_calibrator and SwapAxes](Appendix#xinput_calibrator-and-swapaxes)
+* [rpi_power_switch](Appendix#rpi_power_switch)
+
 ### Which framebuffer does X windows use?
 Order of precedence:
 * [XF86Config](http://en.wikipedia.org/wiki/XF86Config) 'fbdev' option (set in */usr/share/X11/xorg.conf.d/99-fbturbo.conf*)  
