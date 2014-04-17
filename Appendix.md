@@ -45,6 +45,7 @@ fbdev_open(int scrnIndex, char *dev, char** namep)
 	    }
 	}
 ```
+Source code browser: http://sourcecodebrowser.com/xorg-server/1.12.1/fbdevhw_8c.html
 
 ### X windows and backlight
 
