@@ -1,5 +1,6 @@
 Placeholder for various detailed information.
 
+* [X windows multiseat](#x-windows-multiseat)
 * [Which framebuffer does X windows use?](#which-framebuffer-does-x-windows-use)
 * [X windows and backlight](Appendix#x-windows-and-backlight)
 * [Environment variables](Appendix#environment-variables)
@@ -8,6 +9,84 @@ Placeholder for various detailed information.
 * [firstboot.sh](Appendix#firstbootsh)
 * [xinput_calibrator and SwapAxes](Appendix#xinput_calibrator-and-swapaxes)
 * [rpi_power_switch](Appendix#rpi_power_switch)
+
+### X windows multiseat
+It is possible to have two X windows sessions, on the LCD and on HDMI, at the same time.
+
+However there is currently a problem with input devices (no sharing):
+* startx first on HDMI and then on TFT: TFT takes the input devices
+```text
+startx -- -layout HDMI &
+startx -- -layout TFT &
+```
+* startx first on TFT and then on HDMI: HDMI takes input devices and TFT goes black
+```text
+startx -- -layout TFT &
+startx -- -layout HDMI &
+```
+
+/etc/X11/xorg.conf.d/50-fbtft.conf
+```text
+# FBTFT xorg config file
+#
+# startx -- -layout TFT
+# startx -- -layout HDMI
+#
+# When not specifying the layout, the first is used: TFT
+#
+
+Section "ServerLayout"
+	Identifier "TFT"
+	Screen 0 "ScreenTFT"
+EndSection
+
+Section "ServerLayout"
+	Identifier "HDMI"
+	Screen 0 "ScreenHDMI"
+EndSection
+
+Section "Screen"
+	Identifier "ScreenHDMI"
+	Monitor "MonitorHDMI"
+	Device "DeviceHDMI"
+Endsection
+
+Section "Screen"
+	Identifier "ScreenTFT"
+	Monitor "MonitorTFT"
+	Device "DeviceTFT"
+Endsection
+
+Section "Monitor"
+	Identifier "MonitorHDMI"
+Endsection
+
+Section "Monitor"
+	Identifier "MonitorTFT"
+Endsection
+
+Section "Device"
+	Identifier "DeviceHDMI"
+	Driver "fbturbo"
+	Option "fbdev" "/dev/fb0"
+	Option "SwapbuffersWait" "true"
+EndSection
+
+Section "Device"
+	Identifier "DeviceTFT"
+	Option "fbdev" "/dev/fb1"
+EndSection
+```
+
+Links:
+* http://wiki.gentoo.org/wiki/Multiseat
+* https://wiki.archlinux.org/index.php/xorg_multiseat
+* https://fedoraproject.org/wiki/Input_device_configuration
+* http://en.wikibooks.org/wiki/Multiseat_Configuration/evdev
+* [man xorg.conf](http://www.x.org/archive/X11R7.7/doc/man/man5/xorg.conf.5.xhtml)
+* [Build a Six-headed, Six-user Linux System](http://linuxgazette.net/124/smith.html)
+* [Multiseat and LightDM](http://askubuntu.com/questions/86031/how-to-set-up-a-multiseat-system?rq=1)
+
 
 ### Which framebuffer does X windows use?
 Order of precedence:
