@@ -87,6 +87,9 @@ sudo ts_test
 * **How do I enable X windows to start automatically on boot?**  
   Use **raspi-config** menu choice: *Enable Boot to Desktop/Scratch -> Desktop*
 
+* **How can I have X windows on both HDMI and the LCD?**  
+  See: [X windows multiseat](Appendix#x-windows-multiseat)
+
 
 ### Known issues
 None at the moment.
