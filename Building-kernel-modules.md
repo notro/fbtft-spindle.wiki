@@ -90,7 +90,7 @@ make[1]: Leaving directory `/home/pi/linux-439def4b519a036cd5b12f88f7b90a4a833ff
 
 #### Build an in-tree module
 Build a missing module from the Linux source tree.  
-The module can't depend upon modules that has to be builtin (bool config).  
+The module can't depend upon missing modules that has to be builtin (bool config).  
 
 As an example we use the ENC28J60 SPI Ethernet driver.  
 Forum post: [ENC28J60 SPI Ethernet](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=44&t=18397)
