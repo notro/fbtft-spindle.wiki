@@ -1,3 +1,5 @@
+**Important:** From the 2014-06-14 rpi-update release, [rpi-source](https://github.com/notro/rpi-source/wiki) is used.
+
 This page details how to build kernel modules.  
 
 #### Install gcc version 4.7
