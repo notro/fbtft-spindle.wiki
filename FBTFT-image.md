@@ -92,9 +92,7 @@ sudo ts_test
 
 
 ### Known issues
-* rpi-update is now [deleting](https://github.com/Hexxeh/rpi-update/commit/41e23a0924d18786ac2374b04277d1223bdec614) the downloaded firmware after use.  
-  This means the *install_kernel_source* script is deleted as well. Use ```sudo SKIP_REPODELETE=1 rpi-update```
-
+None
 
 ### Console
 
