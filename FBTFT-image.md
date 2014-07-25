@@ -28,7 +28,7 @@ When networked, the IP address is shown after boot:
 ```text
 My IP address is 192.168.1.100
 
-Raspbian GNU/Linux 7 raspberrypi ttyAMA0
+Raspbian GNU/Linux 7 raspberrypi tty1
 
 raspberrypi login:
 
