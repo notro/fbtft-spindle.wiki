@@ -1,4 +1,4 @@
-This wiki page holds information about the *2014-01-07-wheezy-raspbian-2014-03-12-fbtft-* images for the Raspberry Pi.
+This wiki page holds information about the FBTFT images for the Raspberry Pi.
 
 * [Touchpanel calibration](FBTFT-image#wiki-touchpanel-calibration)
 * [Q&A](FBTFT-image#wiki-qa)
@@ -12,7 +12,7 @@ This wiki page holds information about the *2014-01-07-wheezy-raspbian-2014-03-1
 * [Build kernel modules](Building-kernel-modules)
 * [Appendix](Appendix)
 * [Main FBTFT wiki](https://github.com/notro/fbtft/wiki)
-* [Changelog](FBTFT-image#wiki-changes)
+* [Changelog](FBTFT-image#wiki-changelog)
 
 
 ### First boot
@@ -505,13 +505,35 @@ sudo insserv /etc/init.d/asplashscreen -r
 http://blog.sheasilverman.com/2013/09/adding-a-startup-movie-to-your-raspberry-pi/
 
 
-### Changes
-Changes from the previous image: 2014-01-07-wheezy-raspbian-2014-02-03-fbtft-
+### Changelog
+
+**2014-06-20-wheezy-raspbian-2014-07-25-fbtft-**
+* FBTFT kernel 2014-06-14 (3.12.21+)
+* Add [xstroke](http://ozzmaker.com/2014/06/17/raspberry-pi-with-stroke-and-gesture-recognition/) gesture recognition
+* Add [matchbox-keyboard](http://ozzmaker.com/2014/06/30/virtual-keyboard-for-the-raspberry-pi/)
+* Remove FRAMEBUFFER=/dev/fb1 environment variable. Already set in /usr/share/X11/xorg.conf.d/99-fbturbo.conf.
+* Add [rpi-source](https://github.com/notro/rpi-source/wiki)
+* [Fix](https://github.com/notro/fbtft-spindle/commit/d46631b3392b1f7f853980da02b52e590cb2718c) [issue 105](https://github.com/notro/fbtft/issues/105) (SDL_MOUSEDEV)
+
+**2014-01-07-wheezy-raspbian-2014-03-12-fbtft-**
 * Touchpanel xy axes swapping is moved to */etc/X11/xorg.conf.d/99-calibration.conf*
-* X windows relies on the [fbdev](Appendix#which-framebuffer-does-x-windows-use) value to know which framebuffer to use, and not the FRAMEBUFFER environment variable.
+* Remove FRAMEBUFFER env var. X windows relies on the [fbdev](Appendix#which-framebuffer-does-x-windows-use) option value to know which framebuffer to use.
 * Firstboot filesystem expansion code is moved to /boot/firstboot.sh
 * The latest kernel has a helper script for installing the kernel source
 * ts_test is updated and includes a Quit button.  
   Previously ts_test could not be stopped when started from the console (Ctrl-C doesn't work).
 
-![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=FBTFT-image)
+**2014-01-07-wheezy-raspbian-2014-02-03-fbtft-**
+* Add tslib
+* Add xinput_calibrator
+* Add WiringPi
+* Add fbcp
+* Add adapiluv plymouth theme
+* Expand fs on first boot
+* Set /dev/fb1 as default for X and tslib
+* Enable touch calibration on first startx
+* Add udev rule for /dev/input/touchscreen
+* Add SDL_ env variables
+
+
+Previous releases was identical to Raspian except for the kernel.
