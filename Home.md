@@ -55,8 +55,11 @@ Run from schroot inside spindle directory.
 # result in: spindle/work/cmp_{boot,rootfs}.txt
 ../fbtft-stage4
 
-# Install FBTFT kernels and make images (~25min)
+# Install FBTFT kernels
 ../fbtft-stage5
+
+# Make custom images for display shields
+../fbtft-stage6
 
 # leave schroot
 exit
