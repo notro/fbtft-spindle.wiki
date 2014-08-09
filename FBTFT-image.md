@@ -39,7 +39,8 @@ The touchpanel needs calibration to be precise. On the first start of X-windows,
 Use a stylus to touch the  points shown.
 ```text
 # no need to specify FRAMEBUFFER
-startx
+# sudo is only needed when doing calibration
+sudo startx
 ```
 
 Some applications like PyGame, uses tslib for touch support.
@@ -92,7 +93,8 @@ sudo ts_test
 
 
 ### Known issues
-None
+
+* startx must be run as root for the calibration script to store the calibration data
 
 ### Console
 
