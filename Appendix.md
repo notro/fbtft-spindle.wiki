@@ -232,7 +232,7 @@ blankinterval can be set with: ```setterm -blank 10``` (value is in minutes)
 On Raspian blankinterval is set to 30 minutes by default (setterm and kbd is in the [util-linux](https://packages.debian.org/wheezy/util-linux) package).
 
 Excerpts /etc/init.d/kbd
-```
+```bash
 PKG=kbd
 if [ -r /etc/$PKG/config ]; then
     . /etc/$PKG/config
@@ -250,7 +250,7 @@ fi
 The dot . includes the config file.
 
 Excerpt /etc/kbd/config:
-```
+```bash
 # screen blanking timeout.  monitor remains on, but the screen is cleared to
 # range: 0-60 min (0==never)  kernels I've looked at default to 10 minutes.
 # (see linux/drivers/char/console.c)
@@ -365,7 +365,7 @@ static void console_callback(struct work_struct *ignored)
 ##### Frambuffer console
 
 Excerpts from [drivers/video/console/fbcon.c](http://lxr.free-electrons.com/source/drivers/video/console/fbcon.c)
-```
+```c
 static const struct consw fb_con = {
         .con_blank              = fbcon_blank,
 };
@@ -387,7 +387,7 @@ static void fbcon_generic_blank(struct vc_data *vc, struct fb_info *info,
 
 The backlight subsystem picks up a FB_EVENT_CONBLANK event.  
 [drivers/video/backlight/backlight.c](http://lxr.free-electrons.com/source/drivers/video/backlight/backlight.c)
-```
+```c
 static int fb_notifier_callback(struct notifier_block *self,
                                 unsigned long event, void *data)
 {
@@ -416,7 +416,7 @@ Backlight handling in FBTFT
 fb_blank returns -EINVAL on most FBTFT drivers.  
 
 [fbtft-core.c](https://github.com/notro/fbtft/blob/master/fbtft-core.c)
-```
+```c
 int fbtft_backlight_update_status(struct backlight_device *bd)
 {
 	if ((bd->props.power == FB_BLANK_UNBLANK) && (bd->props.fb_blank == FB_BLANK_UNBLANK))
