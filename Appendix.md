@@ -9,7 +9,7 @@ Placeholder for various detailed information.
 * [firstboot.sh](Appendix#firstbootsh)
 * [xinput_calibrator and SwapAxes](Appendix#xinput_calibrator-and-swapaxes)
 * [rpi_power_switch](Appendix#rpi_power_switch)
-* [Console blanking](Appendix#console_blanking)
+* [Console blanking](Appendix#console-blanking)
 
 ### X windows multiseat
 It is possible to have two X windows sessions, on the LCD and on HDMI, at the same time.
