@@ -9,6 +9,7 @@ Placeholder for various detailed information.
 * [firstboot.sh](Appendix#firstbootsh)
 * [xinput_calibrator and SwapAxes](Appendix#xinput_calibrator-and-swapaxes)
 * [rpi_power_switch](Appendix#rpi_power_switch)
+* [Console blanking](Appendix#console_blanking)
 
 ### X windows multiseat
 It is possible to have two X windows sessions, on the LCD and on HDMI, at the same time.
@@ -217,4 +218,210 @@ Source code: https://github.com/notro/fbtft_tools/blob/master/rpi_power_switch/r
 Adafruit tutorial: [Tactile switch as power button](http://learn.adafruit.com/adafruit-pitft-28-inch-resistive-touchscreen-display-raspberry-pi?view=all#tactile-switch-as-power-button)
 
 
-![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=Appendix)
+### Console blanking
+
+**consoleblank** is a kernel command line argument. The value can be read back from /sys/module/kernel/parameters/consoleblank.
+By default consoleblank = 600 seconds (the kernel variable name is 'blankinterval').  
+Even if set on the commandline, it can be overwritten later.
+
+**setterm**  
+blankinterval can be set with: ```setterm -blank 10``` (value is in minutes)
+
+#### Raspian
+
+On Raspian blankinterval is set to 30 minutes by default (setterm and kbd is in the [util-linux](https://packages.debian.org/wheezy/util-linux) package).
+
+Excerpts /etc/init.d/kbd
+```
+PKG=kbd
+if [ -r /etc/$PKG/config ]; then
+    . /etc/$PKG/config
+fi
+
+    # screensaver stuff
+    setterm_args=""
+    if [ "$BLANK_TIME" ]; then
+        setterm_args="$setterm_args -blank $BLANK_TIME"
+    fi
+    if [ "$setterm_args" ]; then
+        setterm $setterm_args
+    fi
+```
+The dot . includes the config file.
+
+Excerpt /etc/kbd/config:
+```
+# screen blanking timeout.  monitor remains on, but the screen is cleared to
+# range: 0-60 min (0==never)  kernels I've looked at default to 10 minutes.
+# (see linux/drivers/char/console.c)
+BLANK_TIME=30
+```
+
+#### Linux kernel code
+
+Short version:  
+consoleblank sets blankinterval, or value 600 seconds is used.  
+kbd uses setterm to set blankinterval (1800 seconds).  
+console_timer fires after blankinterval expires and calls blank_screen_t().  
+blank_screen_t() sets blank_timer_expired=1 and schedules console_work which runs console_callback().  
+console_callback() calls do_blank_screen(), beacuse blank_timer_expired.  
+do_blank_screen() calls con_blank which is fbcon_blank().  
+fbcon_blank() calls fb_blank() which returns -EINVAL and therefore calls fbcon_generic_blank().  
+fbcon_generic_blank() sends a fb notifier: FB_EVENT_CONBLANK.  
+This is picked up by the backlight subsytem which calls backlight_update_status().  
+
+##### Virtual console
+
+Excerpts from [drivers/tty/vt/vt.c](http://lxr.free-electrons.com/source/drivers/tty/vt/vt.c)
+```c
+int do_poke_blanked_console;
+int console_blanked;
+
+static int blankinterval = 10*60;
+core_param(consoleblank, blankinterval, int, 0444);
+
+
+static int __init con_init(void)
+{
+        if (blankinterval) {
+                blank_state = blank_normal_wait;
+                mod_timer(&console_timer, jiffies + (blankinterval * HZ));
+        }
+}
+console_initcall(con_init);
+
+static void setterm_command(struct vc_data *vc)
+{
+
+        switch(vc->vc_par[0]) {
+                case 9: /* set blanking interval */
+                        blankinterval = ((vc->vc_par[1] < 60) ? vc->vc_par[1] : 60) * 60;
+                        poke_blanked_console();
+                        break;
+                case 13: /* unblank the screen */
+                        poke_blanked_console();
+                        break;
+        }
+}
+
+void poke_blanked_console(void)
+{
+        if (console_blanked)
+                unblank_screen();
+        else if (blankinterval) {
+                mod_timer(&console_timer, jiffies + (blankinterval * HZ));
+                blank_state = blank_normal_wait;
+        }
+}
+
+void do_blank_screen(int entering_gfx)
+{
+        blank_state = blank_off;
+
+        i = vc->vc_sw->con_blank(vc, vesa_off_interval ? 1 : (vesa_blank_mode + 1), 0);
+
+        del_timer_sync(&console_timer);
+        blank_timer_expired = 0;
+}
+
+/*
+ * Called by timer as well as from vt_console_driver
+ */
+void do_unblank_screen(int leaving_gfx)
+{
+        if (blankinterval) {
+                mod_timer(&console_timer, jiffies + (blankinterval * HZ));
+                blank_state = blank_normal_wait;
+        }
+
+        console_blanked = 0;
+        if (vc->vc_sw->con_blank(vc, 0, leaving_gfx) || vt_force_oops_output(vc))
+}
+
+static DEFINE_TIMER(console_timer, blank_screen_t, 0, 0);
+/*
+ * We defer the timer blanking to work queue so it can take the console mutex
+ * (console operations can still happen at irq time, but only from printk which
+ * has the console mutex. Not perfect yet, but better than no locking
+ */
+static void blank_screen_t(unsigned long dummy)
+{
+        blank_timer_expired = 1;
+        schedule_work(&console_work);
+}
+
+static DECLARE_WORK(console_work, console_callback);
+static void console_callback(struct work_struct *ignored)
+{
+        if (blank_timer_expired) {
+                do_blank_screen(0);
+                blank_timer_expired = 0;
+        }
+}
+
+```
+
+
+##### Frambuffer console
+
+Excerpts from [drivers/video/console/fbcon.c](http://lxr.free-electrons.com/source/drivers/video/console/fbcon.c)
+```
+static const struct consw fb_con = {
+        .con_blank              = fbcon_blank,
+};
+
+static int fbcon_blank(struct vc_data *vc, int blank, int mode_switch)
+{
+                                if (fb_blank(info, blank))
+                                        fbcon_generic_blank(vc, info, blank);
+}
+
+static void fbcon_generic_blank(struct vc_data *vc, struct fb_info *info,
+                                int blank)
+{
+        fb_notifier_call_chain(FB_EVENT_CONBLANK, &event);
+}
+```
+
+##### Backlight subsystem
+
+The backlight subsystem picks up a FB_EVENT_CONBLANK event.  
+[drivers/video/backlight/backlight.c](http://lxr.free-electrons.com/source/drivers/video/backlight/backlight.c)
+```
+static int fb_notifier_callback(struct notifier_block *self,
+                                unsigned long event, void *data)
+{
+                        if (fb_blank == FB_BLANK_UNBLANK &&
+                            !bd->fb_bl_on[node]) {
+                                bd->fb_bl_on[node] = true;
+                                if (!bd->use_count++) {
+                                        bd->props.state &= ~BL_CORE_FBBLANK;
+                                        bd->props.fb_blank = FB_BLANK_UNBLANK;
+                                        backlight_update_status(bd);
+                                }
+                        } else if (fb_blank != FB_BLANK_UNBLANK &&
+                                   bd->fb_bl_on[node]) {
+                                bd->fb_bl_on[node] = false;
+                                if (!(--bd->use_count)) {
+                                        bd->props.state |= BL_CORE_FBBLANK;
+                                        bd->props.fb_blank = fb_blank;
+                                        backlight_update_status(bd);
+                                }
+                        }
+```
+
+##### FBTFT
+
+Backlight handling in FBTFT  
+fb_blank returns -EINVAL on most FBTFT drivers.  
+
+[fbtft-core.c](https://github.com/notro/fbtft/blob/master/fbtft-core.c)
+```
+int fbtft_backlight_update_status(struct backlight_device *bd)
+{
+	if ((bd->props.power == FB_BLANK_UNBLANK) && (bd->props.fb_blank == FB_BLANK_UNBLANK))
+		gpio_set_value(par->gpio.led[0], polarity);
+	else
+		gpio_set_value(par->gpio.led[0], !polarity);
+}
+```
