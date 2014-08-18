@@ -2,6 +2,7 @@ Placeholder for various detailed information.
 
 * [X windows multiseat](#x-windows-multiseat)
 * [Which framebuffer does X windows use?](#which-framebuffer-does-x-windows-use)
+* [X windows backlight script](Appendix#x-windows-backlight-script)
 * [X windows and backlight](Appendix#x-windows-and-backlight)
 * [Environment variables](Appendix#environment-variables)
 * [sudo and environment variables](Appendix#sudo-and-environment-variables)
@@ -126,6 +127,76 @@ fbdev_open(int scrnIndex, char *dev, char** namep)
 	}
 ```
 Source code browser: http://sourcecodebrowser.com/xorg-server/1.12.1/fbdevhw_8c.html
+
+### X windows backlight script
+
+Workaround to make X windows turn off the backlight instead of just making the screen go black.
+
+Install xscreensaver
+```bash
+$ sudo apt-get install xscreensaver
+```
+
+**Screensaver mode**  
+To save CPU, change Mode (while X is running):
+```bash
+$ DISPLAY=:0 xscreensaver-demo
+```
+Mode: Blank Screen Only  
+File->Quit
+
+**Changing blanking timeout**  
+On small displays it's difficult to get to all the settings in the xscreensaver-demo window.  
+Edit ~/.xscreensaver
+```
+timeout:        0:10:00
+```
+Apply change if X is running (I had to do this even though the manual said it wasn't necessary):
+```bash
+$ DISPLAY=:0 xscreensaver-command -restart
+```
+
+**Script**  
+Create /usr/bin/X11/xbacklight.sh
+```
+#!/bin/sh
+
+# Make sure there's backlight control
+ls /sys/class/backlight/* >/dev/null 2>&1 || exit
+
+process() {
+	while read line; do 
+		# echo output appears in ~/.xsession-errors when script is autostarted
+		#echo "$line"
+		case "$line" in
+			UNBLANK*)
+				echo 0 | sudo tee /sys/class/backlight/*/bl_power 1>/dev/null
+			;;
+			BLANK*)
+				echo 4 | sudo tee /sys/class/backlight/*/bl_power 1>/dev/null
+			;;
+		esac
+	done
+}
+
+xscreensaver-command -watch | process
+
+```
+Executable
+```bash
+sudo chmod +x /usr/bin/X11/xbacklight.sh
+```
+Add to /etc/xdg/lxsession/LXDE/autostart
+```
+/usr/bin/X11/xbacklight.sh
+```
+
+Refs:
+* [Run a program on xscreensaver state change](https://bbs.archlinux.org/viewtopic.php?pid=1182514)
+* [man xscreensaver](http://linux.die.net/man/1/xscreensaver)
+* [man xscreensaver-command](http://linux.die.net/man/1/xscreensaver-command)
+* https://wiki.archlinux.org/index.php/XScreenSaver
+
 
 ### X windows and backlight
 
