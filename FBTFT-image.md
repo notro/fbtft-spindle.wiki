@@ -150,7 +150,7 @@ Links:
 ### X windows
 #### Blanking
 By default X windows blanks the display after 10 minutes.  
-It does not turn of the backlight ([details](https://github.com/notro/fbtft-spindle/wiki/Appendix#x-windows-and-backlight)).
+It does not turn of the backlight ([workaround](https://github.com/notro/fbtft-spindle/wiki/Appendix#x-windows-backlight-script)).
 
 To turn off blanking ([source](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=91&t=57552)):
 ```text
