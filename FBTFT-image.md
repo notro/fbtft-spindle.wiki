@@ -83,7 +83,9 @@ sudo ts_test
   Before the first boot, remove the file *firstboot.sh* from the boot partition
 
 * **How can I update the kernel?**  
-  ```sudo rpi-update``` (the correct environment variables are already set: *sudo env | egrep "REPO_URI|BRANCH"*)
+  ```sudo rpi-update``` (the correct environment variables are already set: *sudo env | egrep "REPO_URI|BRANCH"*)  
+
+  **2015-02-23** There will be no more updates to the builtin kernel. Remove BRANCH from /etc/profile.d/rpi-update.sh and login/logout for rpi-update to get the Device Tree kernel ([how to use](https://github.com/notro/fbtft/wiki#install)).
 
 * **How do I enable X windows to start automatically on boot?**  
   Use **raspi-config** menu choice: *Enable Boot to Desktop/Scratch -> Desktop*
